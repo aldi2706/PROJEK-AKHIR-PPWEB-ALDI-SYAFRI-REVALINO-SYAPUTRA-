@@ -55,33 +55,39 @@ $total_revenue = $revenue_data['total_revenue'] ?? 0;
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Admin - CollabRiset</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/css/base.css" rel="stylesheet">
+    <link href="assets/css/layout.css" rel="stylesheet">
+    <link href="assets/css/dashboard.css" rel="stylesheet">
 </head>
 <body class="bg-light">
 
     <!-- Navbar Admin -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div class="container">
-            <a class="navbar-brand" href="#">CollabRiset | Panel Administrator (Pihak Ketiga)</a>
-            <div class="d-flex">
-                <span class="navbar-text me-3 text-white">Admin: <strong><?php echo htmlspecialchars($admin_name); ?></strong></span>
-                <a href="logout.php" class="btn btn-outline-light btn-sm">Logout</a>
-            </div>
+    <nav class="navbar navbar-expand-lg cr-navbar">
+    <div class="container">
+        <a class="navbar-brand" href="index.php"><img src="assets/img/logo.svg" alt="">CollabRiset</a>
+        <div class="d-flex align-items-center gap-2">
+            <span class="cr-role-chip d-none d-md-inline">Admin</span>
+            <span class="navbar-text me-2 d-none d-md-inline">
+                Halo, <strong><?php echo htmlspecialchars($client_name ?? $user_name ?? $admin_name); ?></strong>
+            </span>
+            <a href="index.php" class="btn btn-nav-outline btn-sm">Ke Beranda</a>
+            <a href="logout.php" class="btn btn-nav-solid btn-sm">Logout</a>
         </div>
+    </div>
     </nav>
-
-    <div class="container mt-4">
+    <div class="container cr-dash">
         
         <!-- Kartu Ringkasan Pendapatan Platform -->
         <div class="row mb-4">
             <div class="col-md-12">
-                <div class="p-4 bg-white rounded shadow-sm border d-flex justify-content-between align-items-center">
+                <div class="cr-welcome d-flex justify-content-between align-items-center flex-wrap gap-3">
                     <div>
                         <h4 class="mb-1">Panel Kontrol Transaksi & Escrow</h4>
                         <p class="text-muted mb-0">Kelola dana penampung pihak ketiga dan pantau komisi platform dari setiap proyek riset.</p>
                     </div>
-                    <div class="text-end bg-light p-3 border rounded">
+                    <div class="cr-stat-box">
                         <span class="text-muted small d-block">Total Pendapatan Komisi (Fee)</span>
-                        <h4 class="text-success mb-0">Rp <?php echo number_format($total_revenue, 0, ',', '.'); ?></h4>
+                        <h4>Rp <?php echo number_format($total_revenue, 0, ',', '.'); ?></h4>
                     </div>
                 </div>
             </div>
@@ -91,12 +97,12 @@ $total_revenue = $revenue_data['total_revenue'] ?? 0;
         <div class="row">
             <div class="col-md-12">
                 <div class="card shadow-sm">
-                    <div class="card-header bg-white">
+                    <div class="card-header cr-card-head">
                         <h5 class="mb-0">Daftar Transaksi Escrow (Rekening Bersama)</h5>
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
-                            <table class="table table-bordered table-striped align-middle">
+                            <table class="table table-striped align-middle cr-table">
                                 <thead class="table-dark">
                                     <tr>
                                         <th>No</th>
@@ -119,8 +125,8 @@ $total_revenue = $revenue_data['total_revenue'] ?? 0;
                                                 <td><?php echo htmlspecialchars($t['client_name']); ?></td>
                                                 <td><?php echo htmlspecialchars($t['team_name']); ?></td>
                                                 <td>Rp <?php echo number_format($t['gross_amount'], 0, ',', '.'); ?></td>
-                                                <td class="text-primary fw-bold">Rp <?php echo number_format($t['platform_fee'], 0, ',', '.'); ?></td>
-                                                <td class="text-success fw-bold">Rp <?php echo number_format($t['net_amount'], 0, ',', '.'); ?></td>
+                                                <td class="money-primary">Rp <?php echo number_format($t['platform_fee'], 0, ',', '.'); ?></td>
+                                                <td class="money-success">Rp <?php echo number_format($t['net_amount'], 0, ',', '.'); ?></td>
                                                 <td>
                                                     <span class="badge bg-<?php echo ($t['status'] == 'released') ? 'success' : 'warning'; ?>">
                                                         <?php echo strtoupper($t['status']); ?>

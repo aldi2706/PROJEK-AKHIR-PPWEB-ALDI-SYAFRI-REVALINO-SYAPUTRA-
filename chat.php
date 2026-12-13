@@ -206,97 +206,23 @@ if ($active_project_id > 0) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chat Proyek - CollabRiset</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        .wa-container {
-            height: 75vh;
-            min-height: 520px;
-            background: #ffffff;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-        }
-        .wa-sidebar {
-            background-color: #f8f9fa;
-            border-right: 1px solid #dee2e6;
-            height: 100%;
-            overflow-y: auto;
-        }
-        .wa-contact-item {
-            display: block;
-            padding: 12px 14px;
-            border-bottom: 1px solid #eceff1;
-            text-decoration: none;
-            color: #212529;
-            transition: background-color 0.15s ease;
-        }
-        .wa-contact-item:hover {
-            background-color: #eef2f6;
-        }
-        .wa-contact-item.active {
-            background-color: #e7f1ff;
-            border-left: 4px solid #0d6efd;
-        }
-        .wa-main {
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-            background-color: #efeae2;
-        }
-        .wa-header {
-            background-color: #f0f2f5;
-            padding: 12px 18px;
-            border-bottom: 1px solid #dee2e6;
-        }
-        .wa-messages {
-            flex: 1;
-            overflow-y: auto;
-            padding: 18px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-        .bubble-me {
-            background-color: #d9fdd3;
-            color: #111b21;
-            border-radius: 10px 10px 2px 10px;
-            padding: 8px 12px;
-            max-width: 72%;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.08);
-        }
-        .bubble-other {
-            background-color: #ffffff;
-            color: #111b21;
-            border-radius: 10px 10px 10px 2px;
-            padding: 8px 12px;
-            max-width: 72%;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.08);
-        }
-        .chat-img-preview {
-            max-width: 240px;
-            max-height: 240px;
-            border-radius: 8px;
-            margin-top: 6px;
-            display: block;
-        }
-        .wa-footer {
-            background-color: #f0f2f5;
-            padding: 10px 14px;
-            border-top: 1px solid #dee2e6;
-        }
-    </style>
+    <link href="assets/css/base.css" rel="stylesheet">
+    <link href="assets/css/layout.css" rel="stylesheet">
+    <link href="assets/css/dashboard.css" rel="stylesheet">
+    <link href="assets/css/chat.css" rel="stylesheet">
 </head>
 <body class="bg-light">
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <nav class="navbar navbar-expand-lg cr-navbar">
         <div class="container">
-            <a class="navbar-brand" href="index.php">CollabRiset</a>
+            <a class="navbar-brand" href="index.php"><img src="assets/img/logo.svg" alt="">CollabRiset</a>
             <div class="d-flex align-items-center gap-2">
-                <span class="navbar-text me-2 text-white d-none d-md-inline">
+                <span class="navbar-text me-2 d-none d-md-inline">
                     Halo, <strong><?php echo htmlspecialchars($user_name); ?></strong>
                 </span>
-                <a href="<?php echo htmlspecialchars($dash_url); ?>" class="btn btn-outline-warning btn-sm">Dashboard</a>
-                <a href="index.php" class="btn btn-outline-info btn-sm">Ke Beranda</a>
-                <a href="logout.php" class="btn btn-outline-light btn-sm">Logout</a>
+                <a href="<?php echo htmlspecialchars($dash_url); ?>" class="btn btn-nav-solid btn-sm">Dashboard</a>
+                <a href="index.php" class="btn btn-nav-outline btn-sm">Ke Beranda</a>
+                <a href="logout.php" class="btn btn-nav-outline btn-sm">Logout</a>
             </div>
         </div>
     </nav>
