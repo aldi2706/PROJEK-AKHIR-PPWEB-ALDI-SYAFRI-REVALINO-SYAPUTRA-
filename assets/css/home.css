@@ -1,0 +1,62 @@
+/* ==========================================================================
+   home.css  -  Halaman utama (index.php)
+   ========================================================================== */
+
+/* Hero */
+.cr-hero {
+    background: linear-gradient(180deg, #e8f2f5 0%, #f1f6f8 100%);
+    padding: 70px 0 60px;
+    text-align: center;
+    border-bottom: 1px solid var(--cr-border);
+}
+.cr-hero h1 {
+    color: var(--cr-primary);
+    font-weight: 800;
+    font-size: clamp(1.7rem, 3.6vw, 2.6rem);
+    line-height: 1.25;
+    margin-bottom: 1rem;
+}
+.cr-hero p { color: var(--cr-text); max-width: 720px; margin: 0 auto 1.6rem; font-size: 1.05rem; }
+.cr-hero .btn { padding: .75rem 1.6rem; text-transform: uppercase; font-size: .85rem; letter-spacing: .5px; }
+.cr-hero .btn-hero-outline {
+    background: #fff; color: var(--cr-primary); border: 1.5px solid var(--cr-primary);
+}
+.cr-hero .btn-hero-outline:hover { background: var(--cr-primary-soft); color: var(--cr-primary-dark); }
+
+/* Statistik */
+.cr-stats { background: #fff; border-bottom: 1px solid var(--cr-border); padding: 1.6rem 0; }
+.cr-stats h3 { color: var(--cr-primary); font-weight: 800; }
+.cr-stats .stat-success { color: var(--cr-success); }
+.cr-stats small { color: var(--cr-muted); }
+
+/* Judul seksi */
+.cr-section { padding: 3rem 0; }
+.cr-section-title { font-weight: 800; color: var(--cr-primary); }
+.cr-section-sub { color: var(--cr-muted); }
+
+/* Kartu proyek */
+.card-project { transition: transform .2s ease, box-shadow .2s ease; }
+.card-project:hover { transform: translateY(-4px); box-shadow: var(--cr-shadow-hover) !important; }
+.card-project .card-title { color: var(--cr-text); }
+.card-project .budget { color: var(--cr-primary); font-weight: 800; }
+
+/* Langkah "Cara Kerja" */
+.cr-steps { background: #fff; border-top: 1px solid var(--cr-border); }
+.cr-step {
+    border: 1px solid var(--cr-border);
+    border-radius: var(--cr-radius);
+    padding: 1.4rem 1rem;
+    height: 100%;
+    background: #fff;
+    transition: box-shadow .2s ease;
+}
+.cr-step:hover { box-shadow: var(--cr-shadow-hover); }
+.cr-step-icon {
+    width: 54px; height: 54px; margin: 0 auto 1rem;
+    border-radius: 12px;
+    background: var(--cr-primary-soft);
+    color: var(--cr-primary);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 1.25rem;
+}
+.cr-step h6 { color: var(--cr-text); font-weight: 700; }

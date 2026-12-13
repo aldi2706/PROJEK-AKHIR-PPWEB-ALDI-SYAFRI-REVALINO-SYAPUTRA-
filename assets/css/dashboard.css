@@ -1,0 +1,62 @@
+/* ==========================================================================
+   dashboard.css  -  Dashboard Admin, Client, dan Talent (gaya bersama)
+   ========================================================================== */
+
+.cr-dash { padding-top: 1.8rem; padding-bottom: 3rem; }
+
+/* Kotak sambutan / ringkasan di atas */
+.cr-welcome {
+    background: #fff;
+    border: 1px solid var(--cr-border);
+    border-left: 5px solid var(--cr-primary);
+    border-radius: var(--cr-radius);
+    padding: 1.4rem 1.6rem;
+    box-shadow: var(--cr-shadow);
+}
+.cr-welcome h4 { margin-bottom: .3rem; }
+
+/* Kotak angka (pendapatan admin) */
+.cr-stat-box {
+    background: var(--cr-primary-soft);
+    border: 1px solid #c8e0e5;
+    border-radius: var(--cr-radius);
+    padding: .9rem 1.2rem;
+    text-align: right;
+}
+.cr-stat-box h4 { color: var(--cr-primary); margin: 0; font-weight: 800; }
+
+/* Judul kartu */
+.cr-card-head {
+    background: #fff;
+    padding: 1rem 1.25rem;
+}
+.cr-card-head h5 { margin: 0; color: var(--cr-primary); font-weight: 700; }
+.cr-card-head-solid {
+    background: var(--cr-primary);
+    padding: 1rem 1.25rem;
+}
+.cr-card-head-solid h5 { margin: 0; color: #fff; }
+
+/* Tabel di dashboard */
+.cr-table { font-size: .9rem; }
+.cr-table thead th { font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .4px; white-space: nowrap; }
+.cr-table .money-primary { color: var(--cr-primary); font-weight: 700; }
+.cr-table .money-success { color: var(--cr-success); font-weight: 700; }
+
+/* Teks peran di navbar dashboard */
+.cr-role-chip {
+    background: var(--cr-primary-soft);
+    color: var(--cr-primary);
+    font-size: .72rem; font-weight: 700; text-transform: uppercase;
+    padding: .25rem .6rem; border-radius: 999px; letter-spacing: .4px;
+}
+
+/* Ringkas tabel agar kolom Aksi tetap terlihat tanpa scroll di layar laptop */
+.cr-table > :not(caption) > * > * { padding: .65rem .45rem; }
+.cr-table .btn { white-space: nowrap; }
+.cr-table td.money-primary, .cr-table td.money-success { white-space: nowrap; }
+.cr-table thead th { font-size: .72rem; }
+
+/* Area dasbor sedikit lebih lebar agar tabel lebar (admin) muat */
+.cr-dash { max-width: 1320px; }
+.cr-dash, .cr-navbar > .container { max-width: 1320px; padding-left: 24px; padding-right: 24px; }

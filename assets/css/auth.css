@@ -1,0 +1,29 @@
+/* ==========================================================================
+   auth.css  -  Halaman Login & Registrasi
+   ========================================================================== */
+.cr-auth-body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, #e8f2f5 0%, #f1f6f8 60%) !important;
+}
+.cr-auth-wrap { flex: 1; display: flex; align-items: center; padding: 2.5rem 0; }
+
+.cr-auth-card {
+    border: 1px solid var(--cr-border);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(11, 93, 107, .12);
+    overflow: hidden;
+}
+.cr-auth-brand {
+    display: flex; align-items: center; justify-content: center; gap: .6rem;
+    font-weight: 800; font-size: 1.5rem; color: var(--cr-primary);
+    text-decoration: none; margin-bottom: 1.2rem;
+}
+.cr-auth-brand img { width: 40px; height: 40px; }
+.cr-auth-title { text-align: center; font-weight: 800; color: var(--cr-primary); margin-bottom: .3rem; }
+.cr-auth-sub   { text-align: center; color: var(--cr-muted); font-size: .9rem; margin-bottom: 1.5rem; }
+.cr-auth-card .btn-primary { padding: .7rem; text-transform: uppercase; font-size: .85rem; letter-spacing: .5px; }
+.cr-auth-links { text-align: center; margin-top: 1.2rem; font-size: .9rem; }
+.cr-auth-links a { color: var(--cr-primary); font-weight: 600; text-decoration: none; }
+.cr-auth-links a:hover { text-decoration: underline; }

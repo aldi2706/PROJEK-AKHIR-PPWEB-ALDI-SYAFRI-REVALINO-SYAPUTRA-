@@ -1,0 +1,66 @@
+/* ==========================================================================
+   layout.css  -  Navbar (header putih), logo, dan footer. Dipakai semua halaman.
+   ========================================================================== */
+
+.cr-navbar {
+    background: #ffffff;
+    border-bottom: 1px solid var(--cr-border);
+    box-shadow: 0 1px 6px rgba(11, 93, 107, .06);
+    padding: .7rem 0;
+}
+.cr-navbar .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--cr-primary);
+    letter-spacing: -.2px;
+}
+.cr-navbar .navbar-brand img { width: 34px; height: 34px; }
+.cr-navbar .nav-link {
+    color: var(--cr-text);
+    font-weight: 500;
+    font-size: .92rem;
+    padding: .45rem .9rem;
+}
+.cr-navbar .nav-link:hover,
+.cr-navbar .nav-link.active { color: var(--cr-primary); }
+.cr-navbar .navbar-text { color: var(--cr-muted) !important; font-size: .9rem; }
+.cr-navbar .navbar-text strong { color: var(--cr-primary); }
+
+/* Tombol di navbar */
+.cr-navbar .btn-nav-outline {
+    color: var(--cr-primary);
+    border: 1.5px solid var(--cr-primary);
+    background: transparent;
+}
+.cr-navbar .btn-nav-outline:hover { background: var(--cr-primary); color: #fff; }
+.cr-navbar .btn-nav-solid {
+    color: #fff;
+    background: var(--cr-primary);
+    border: 1.5px solid var(--cr-primary);
+}
+.cr-navbar .btn-nav-solid:hover { background: var(--cr-primary-dark); border-color: var(--cr-primary-dark); color: #fff; }
+
+/* Avatar inisial (menggantikan foto profil di mockup) */
+.cr-avatar {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--cr-primary-soft);
+    color: var(--cr-primary);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: .85rem;
+}
+
+/* Footer gelap */
+.cr-footer {
+    background: var(--cr-dark);
+    color: #b9c6cc;
+    text-align: center;
+    padding: 1.4rem 0;
+    margin-top: auto;
+    font-size: .85rem;
+}
+.cr-footer a { color: #dfe9ed; text-decoration: none; margin: 0 .6rem; }
+.cr-footer a:hover { color: #fff; }

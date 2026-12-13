@@ -1,0 +1,131 @@
+/* ==========================================================================
+   base.css  -  Variabel tema + penyesuaian dasar Bootstrap
+   Ubah warna utama di sini (bagian :root) untuk mengganti tema seluruh situs.
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --cr-primary:        #0b5d6b;   /* teal tua (tombol utama, judul) */
+    --cr-primary-dark:   #08464f;
+    --cr-primary-soft:   #e3f1f3;   /* latar lembut teal */
+    --cr-accent:         #1aa5a0;   /* teal terang (ikon, progress) */
+    --cr-bg:             #f1f6f8;   /* latar halaman */
+    --cr-surface:        #ffffff;
+    --cr-text:           #1c2b33;
+    --cr-muted:          #64767f;
+    --cr-border:         #dbe5e9;
+    --cr-dark:           #1f2a30;   /* footer */
+    --cr-success:        #1e9e6a;
+    --cr-warning:        #e9a83a;
+    --cr-danger:         #d9534f;
+    --cr-info:           #2f8fbf;
+    --cr-radius:         10px;
+    --cr-radius-sm:      8px;
+    --cr-shadow:         0 2px 10px rgba(11, 93, 107, .08);
+    --cr-shadow-hover:   0 8px 22px rgba(11, 93, 107, .16);
+
+    /* Selaraskan variabel Bootstrap dengan tema */
+    --bs-primary:        var(--cr-primary);
+    --bs-primary-rgb:    11, 93, 107;
+    --bs-success:        var(--cr-success);
+    --bs-success-rgb:    30, 158, 106;
+    --bs-link-color:     var(--cr-primary);
+    --bs-link-hover-color: var(--cr-primary-dark);
+    --bs-body-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --bs-body-color:     var(--cr-text);
+}
+
+body {
+    font-family: var(--bs-body-font-family);
+    background-color: var(--cr-bg) !important;
+    color: var(--cr-text);
+}
+
+h1, h2, h3, h4, h5, h6 { color: var(--cr-primary); font-weight: 700; }
+
+/* ---------- Tombol ---------- */
+.btn { border-radius: var(--cr-radius-sm); font-weight: 600; letter-spacing: .1px; }
+
+.btn-primary {
+    --bs-btn-bg: var(--cr-primary);
+    --bs-btn-border-color: var(--cr-primary);
+    --bs-btn-hover-bg: var(--cr-primary-dark);
+    --bs-btn-hover-border-color: var(--cr-primary-dark);
+    --bs-btn-active-bg: var(--cr-primary-dark);
+    --bs-btn-active-border-color: var(--cr-primary-dark);
+    --bs-btn-disabled-bg: var(--cr-primary);
+    --bs-btn-disabled-border-color: var(--cr-primary);
+}
+.btn-success {
+    --bs-btn-bg: var(--cr-accent);
+    --bs-btn-border-color: var(--cr-accent);
+    --bs-btn-hover-bg: #148a86;
+    --bs-btn-hover-border-color: #148a86;
+    --bs-btn-active-bg: #148a86;
+    --bs-btn-active-border-color: #148a86;
+    --bs-btn-disabled-bg: var(--cr-accent);
+    --bs-btn-disabled-border-color: var(--cr-accent);
+}
+.btn-outline-primary {
+    --bs-btn-color: var(--cr-primary);
+    --bs-btn-border-color: var(--cr-primary);
+    --bs-btn-hover-bg: var(--cr-primary);
+    --bs-btn-hover-border-color: var(--cr-primary);
+    --bs-btn-active-bg: var(--cr-primary);
+    --bs-btn-active-border-color: var(--cr-primary);
+}
+.btn-outline-secondary {
+    --bs-btn-color: var(--cr-muted);
+    --bs-btn-border-color: var(--cr-border);
+    --bs-btn-hover-bg: var(--cr-primary-soft);
+    --bs-btn-hover-color: var(--cr-primary);
+    --bs-btn-hover-border-color: var(--cr-primary);
+}
+
+/* ---------- Form ---------- */
+.form-label { font-weight: 600; font-size: .875rem; color: var(--cr-text); }
+.form-control, .form-select {
+    border-radius: var(--cr-radius-sm);
+    border-color: var(--cr-border);
+    padding: .6rem .8rem;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--cr-accent);
+    box-shadow: 0 0 0 .2rem rgba(26, 165, 160, .18);
+}
+
+/* ---------- Card ---------- */
+.card {
+    border: 1px solid var(--cr-border);
+    border-radius: var(--cr-radius);
+    background: var(--cr-surface);
+}
+.card-header { border-bottom: 1px solid var(--cr-border); border-radius: var(--cr-radius) var(--cr-radius) 0 0 !important; }
+.shadow-sm { box-shadow: var(--cr-shadow) !important; }
+
+/* ---------- Badge ---------- */
+.badge { font-weight: 600; letter-spacing: .3px; border-radius: 6px; }
+.badge.bg-primary { background-color: var(--cr-primary) !important; }
+.badge.bg-success { background-color: var(--cr-success) !important; }
+.badge.bg-info    { background-color: var(--cr-primary-soft) !important; color: var(--cr-primary) !important; }
+.badge.bg-warning { background-color: #fdf0d5 !important; color: #8a5a00 !important; }
+.badge.bg-danger  { background-color: #fbe3e2 !important; color: #a12622 !important; }
+
+/* ---------- Tabel ---------- */
+.table > :not(caption) > * > * { padding: .75rem .85rem; }
+.table-striped > tbody > tr:nth-of-type(odd) > * { --bs-table-bg-type: #f7fafb; }
+.table thead.table-dark, .table-dark {
+    --bs-table-bg: var(--cr-primary);
+    --bs-table-border-color: var(--cr-primary-dark);
+}
+
+/* ---------- Alert ---------- */
+.alert { border-radius: var(--cr-radius-sm); border: 0; }
+.alert-success   { background: #e3f6ee; color: #14694a; }
+.alert-warning   { background: #fdf0d5; color: #7a5200; }
+.alert-secondary { background: var(--cr-primary-soft); color: var(--cr-primary); }
+
+/* ---------- Modal ---------- */
+.modal-content { border: 0; border-radius: var(--cr-radius); box-shadow: var(--cr-shadow-hover); }
+.modal-header { border-bottom: 1px solid var(--cr-border); }
+.modal-footer { border-top: 1px solid var(--cr-border); }
