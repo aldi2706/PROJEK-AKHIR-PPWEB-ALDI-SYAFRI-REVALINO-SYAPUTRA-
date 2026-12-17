@@ -82,3 +82,10 @@ ALTER TABLE messages
     ADD COLUMN image_path VARCHAR(255) NULL DEFAULT NULL AFTER is_read,
     ADD COLUMN is_edited TINYINT(1) NOT NULL DEFAULT 0 AFTER image_path,
     ADD COLUMN is_deleted TINYINT(1) NOT NULL DEFAULT 0 AFTER is_edited;
+
+
+    INSERT INTO users (name, email, password, role) VALUES
+('Admin CollabRiset', 'admin@collabriset.id', 'admin123', 'admin'),
+('PT Teknologi', 'client@collabriset.id', 'client123', 'client'),
+('Budi Talent', 'budi@collabriset.id', 'talent123', 'talent'),
+('Tio Talent', 'tio@collabriset.id', 'talent123', 'talent');

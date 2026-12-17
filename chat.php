@@ -200,16 +200,18 @@ if ($active_project_id > 0) {
 ?>
 
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chat Proyek - CollabRiset</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="assets/css/base.css" rel="stylesheet">
     <link href="assets/css/layout.css" rel="stylesheet">
     <link href="assets/css/dashboard.css" rel="stylesheet">
     <link href="assets/css/chat.css" rel="stylesheet">
+    <script src="assets/js/theme.js"></script>
 </head>
 <body class="bg-light">
 
@@ -220,9 +222,10 @@ if ($active_project_id > 0) {
                 <span class="navbar-text me-2 d-none d-md-inline">
                     Halo, <strong><?php echo htmlspecialchars($user_name); ?></strong>
                 </span>
-                <a href="<?php echo htmlspecialchars($dash_url); ?>" class="btn btn-nav-solid btn-sm">Dashboard</a>
-                <a href="index.php" class="btn btn-nav-outline btn-sm">Ke Beranda</a>
-                <a href="logout.php" class="btn btn-nav-outline btn-sm">Logout</a>
+                <a href="<?php echo htmlspecialchars($dash_url); ?>" class="btn btn-nav-solid btn-sm"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a>
+                <button type="button" class="cr-theme-toggle" data-theme-toggle aria-label="Ganti mode terang/gelap" title="Ganti mode terang/gelap"><i class="bi bi-sun-fill icon-sun"></i><i class="bi bi-moon-stars-fill icon-moon"></i></button>
+                <a href="index.php" class="btn btn-nav-outline btn-sm"><i class="bi bi-house-door me-1"></i>Ke Beranda</a>
+                <a href="logout.php" class="btn btn-nav-outline btn-sm"><i class="bi bi-box-arrow-right me-1"></i>Logout</a>
             </div>
         </div>
     </nav>
@@ -233,7 +236,7 @@ if ($active_project_id > 0) {
             <div class="col-md-4 wa-sidebar">
                 <div class="p-3 bg-white border-bottom d-flex justify-content-between align-items-center">
                     <strong>Daftar Kontak & Proyek</strong>
-                    <a href="<?php echo htmlspecialchars($dash_url); ?>" class="btn btn-sm btn-outline-secondary">Kembali</a>
+                    <a href="<?php echo htmlspecialchars($dash_url); ?>" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Kembali</a>
                 </div>
 
                 <?php if (!empty($contacts)): ?>
@@ -353,7 +356,7 @@ if ($active_project_id > 0) {
                     <input type="hidden" name="receiver_id" value="<?php echo $active_partner_id; ?>">
 
                     <label class="btn btn-outline-secondary btn-sm mb-0 <?php echo ($active_partner_id <= 0) ? 'disabled' : ''; ?>" title="Kirim Foto">
-                        Foto
+                        <i class="bi bi-image me-1"></i>Foto
                         <input type="file" name="photo" accept="image/*" class="d-none" <?php echo ($active_partner_id <= 0) ? 'disabled' : ''; ?>>
                     </label>
 
@@ -361,7 +364,7 @@ if ($active_project_id > 0) {
                            placeholder="Ketik pesan..." <?php echo ($active_partner_id <= 0) ? 'disabled' : ''; ?>>
 
                     <button type="submit" name="kirim_pesan" class="btn btn-success btn-sm px-3" <?php echo ($active_partner_id <= 0) ? 'disabled' : ''; ?>>
-                        Kirim
+                        <i class="bi bi-send-fill me-1"></i>Kirim
                     </button>
                 </form>
             </div>

@@ -69,18 +69,34 @@ $q_proposals = mysqli_query($koneksi, "
     ORDER BY proposals.id DESC
 ");
 ?>
+<?php
+// --- Statistik ringkas untuk kartu dasbor (hanya membaca data, tidak mengubah apa pun) ---
+if (!function_exists('cr_count')) {
+    function cr_count($k, $sql) {
+        $r = mysqli_query($k, $sql);
+        $row = $r ? mysqli_fetch_row($r) : null;
+        return (int) ($row[0] ?? 0);
+    }
+}
+$st_total = cr_count($koneksi, "SELECT COUNT(*) FROM projects WHERE client_id = '$client_id'");
+$st_open  = cr_count($koneksi, "SELECT COUNT(*) FROM projects WHERE client_id = '$client_id' AND status = 'open'");
+$st_prog  = cr_count($koneksi, "SELECT COUNT(*) FROM projects WHERE client_id = '$client_id' AND status = 'in_progress'");
+$st_wait  = cr_count($koneksi, "SELECT COUNT(*) FROM proposals JOIN projects ON proposals.project_id = projects.id WHERE projects.client_id = '$client_id' AND proposals.status = 'pending'");
+?>
 
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Perusahaan - CollabRiset</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="assets/css/base.css" rel="stylesheet">
     <link href="assets/css/layout.css" rel="stylesheet">
     <link href="assets/css/dashboard.css" rel="stylesheet">
     <link href="assets/css/chat.css" rel="stylesheet">
+    <script src="assets/js/theme.js"></script>
 </head>
 <body class="bg-light">
 
@@ -92,8 +108,9 @@ $q_proposals = mysqli_query($koneksi, "
             <span class="navbar-text me-2 d-none d-md-inline">
                     Halo, <strong><?php echo htmlspecialchars($client_name); ?></strong>
                 </span>
-                <a href="index.php" class="btn btn-nav-outline btn-sm">Ke Beranda</a>
-                <a href="logout.php" class="btn btn-nav-solid btn-sm">Logout</a>
+                <button type="button" class="cr-theme-toggle" data-theme-toggle aria-label="Ganti mode terang/gelap" title="Ganti mode terang/gelap"><i class="bi bi-sun-fill icon-sun"></i><i class="bi bi-moon-stars-fill icon-moon"></i></button>
+                <a href="index.php" class="btn btn-nav-outline btn-sm"><i class="bi bi-house-door me-1"></i>Ke Beranda</a>
+                <a href="logout.php" class="btn btn-nav-solid btn-sm"><i class="bi bi-box-arrow-right me-1"></i>Logout</a>
             </div>
         </div>
     </nav>
@@ -103,8 +120,35 @@ $q_proposals = mysqli_query($koneksi, "
         <div class="row mb-4">
             <div class="col-md-12">
                 <div class="cr-welcome">
-                    <h4>Selamat Datang di Dashboard Perusahaan</h4>
-                    <p class="text-muted mb-0">Kelola ide riset atau proyek pembuatan website perusahaan Anda di sini, dan tunggu penawaran terbaik dari tim talent/developer.</p>
+                    <h4><i class="bi bi-building"></i>Dasbor Perusahaan</h4>
+                    <p class="text-muted mb-0">Posting kebutuhan proyek Anda, pantau proposal dari tim talent, lalu pilih penawaran terbaik. Dana aman lewat sistem Escrow.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-lg-3">
+                <div class="cr-stat-card">
+                    <span class="cr-stat-icon "><i class="bi bi-folder2-open"></i></span>
+                    <div><div class="cr-stat-label">Total Proyek</div><div class="cr-stat-value"><?php echo $st_total; ?></div></div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="cr-stat-card">
+                    <span class="cr-stat-icon info"><i class="bi bi-broadcast"></i></span>
+                    <div><div class="cr-stat-label">Menunggu Proposal</div><div class="cr-stat-value"><?php echo $st_open; ?></div></div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="cr-stat-card">
+                    <span class="cr-stat-icon warn"><i class="bi bi-gear-wide-connected"></i></span>
+                    <div><div class="cr-stat-label">Sedang Dikerjakan</div><div class="cr-stat-value"><?php echo $st_prog; ?></div></div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="cr-stat-card">
+                    <span class="cr-stat-icon "><i class="bi bi-inbox"></i></span>
+                    <div><div class="cr-stat-label">Proposal Perlu Ditinjau</div><div class="cr-stat-value"><?php echo $st_wait; ?></div></div>
                 </div>
             </div>
         </div>
@@ -113,7 +157,7 @@ $q_proposals = mysqli_query($koneksi, "
             <div class="col-md-4">
                 <div class="card shadow-sm mb-4">
                     <div class="card-header cr-card-head-solid">
-                        <h5 class="mb-0">Posting Proyek Baru</h5>
+                        <h5 class="mb-0"><i class="bi bi-plus-circle"></i>Posting Proyek Baru</h5>
                     </div>
                     <div class="card-body">
                         <form action="" method="POST">
@@ -137,7 +181,7 @@ $q_proposals = mysqli_query($koneksi, "
                                 <input type="date" name="deadline" class="form-control" required>
                             </div>
 
-                            <button type="submit" name="tambah_proyek" class="btn btn-success w-100">Posting Proyek</button>
+                            <button type="submit" name="tambah_proyek" class="btn btn-success w-100"><i class="bi bi-send me-1"></i>Posting Proyek</button>
                         </form>
                     </div>
                 </div>
@@ -146,11 +190,11 @@ $q_proposals = mysqli_query($koneksi, "
             <div class="col-md-8">
                 <div class="card shadow-sm mb-4">
                     <div class="card-header cr-card-head">
-                        <h5 class="mb-0">Daftar Proyek Anda</h5>
+                        <h5 class="mb-0"><i class="bi bi-folder2-open"></i>Daftar Proyek Anda</h5>
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
-                            <table class="table table-striped align-middle cr-table">
+                            <table class="table table-striped align-middle cr-table" data-searchable>
                                 <thead class="table-dark">
                                     <tr>
                                         <th>No</th>
@@ -196,13 +240,13 @@ $q_proposals = mysqli_query($koneksi, "
                                                     </span>
                                                 </td>
                                                 <td>
-                                                    <a href="chat.php?project_id=<?php echo (int) $row['id']; ?>" class="btn btn-sm btn-outline-primary">Chat Tim</a>
+                                                    <a href="chat.php?project_id=<?php echo (int) $row['id']; ?>" class="btn btn-sm btn-outline-primary"><i class="bi bi-chat-dots"></i>Chat Tim</a>
                                                 </td>
                                             </tr>
                                         <?php endwhile; ?>
                                     <?php else: ?>
                                         <tr>
-                                            <td colspan="6" class="text-center text-muted">Belum ada proyek yang diposting.</td>
+                                            <td colspan="6" class="text-center text-muted"><i class="bi bi-inbox d-block fs-1 mb-2"></i>Belum ada proyek yang diposting.</td>
                                         </tr>
                                     <?php endif; ?>
                                 </tbody>
@@ -217,11 +261,11 @@ $q_proposals = mysqli_query($koneksi, "
             <div class="col-md-12">
                 <div class="card shadow-sm">
                     <div class="card-header cr-card-head">
-                        <h5 class="mb-0">Proposal Masuk dari Tim Talent</h5>
+                        <h5 class="mb-0"><i class="bi bi-inbox"></i>Proposal Masuk dari Tim Talent</h5>
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
-                            <table class="table table-striped align-middle cr-table">
+                            <table class="table table-striped align-middle cr-table" data-searchable>
                                 <thead class="table-dark">
                                     <tr>
                                         <th>Judul Proyek</th>
@@ -251,7 +295,7 @@ $q_proposals = mysqli_query($koneksi, "
                                                         <a href="dashboard-client.php?action=accept_proposal&proposal_id=<?php echo (int) $p['id']; ?>" 
                                                            class="btn btn-sm btn-success" 
                                                            onclick="return confirm('Yakin ingin menerima proposal ini dan mengunci dana di escrow?')">
-                                                           Terima Proposal
+                                                           <i class="bi bi-check2-circle me-1"></i>Terima Proposal
                                                         </a>
                                                     <?php else: ?>
                                                         <span class="text-muted small">Selesai / Ditinjau</span>
@@ -261,7 +305,7 @@ $q_proposals = mysqli_query($koneksi, "
                                         <?php endwhile; ?>
                                     <?php else: ?>
                                         <tr>
-                                            <td colspan="6" class="text-center text-muted">Belum ada proposal yang masuk dari tim talent.</td>
+                                            <td colspan="6" class="text-center text-muted"><i class="bi bi-inbox d-block fs-1 mb-2"></i>Belum ada proposal yang masuk dari tim talent.</td>
                                         </tr>
                                     <?php endif; ?>
                                 </tbody>
