@@ -1,29 +1,40 @@
 /* ==========================================================================
-   auth.css  -  Halaman Login & Registrasi
+   auth.css  -  Halaman Login & Registrasi (layout dua kolom dengan foto)
    ========================================================================== */
-.cr-auth-body {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    background: linear-gradient(180deg, #e8f2f5 0%, #f1f6f8 60%) !important;
-}
-.cr-auth-wrap { flex: 1; display: flex; align-items: center; padding: 2.5rem 0; }
+.cr-auth-body { min-height: 100vh; display: flex; flex-direction: column; background: var(--cr-auth-bg), var(--cr-bg) !important; }
+.cr-auth-shell { flex: 1; display: flex; align-items: center; padding: 2rem 0; }
 
-.cr-auth-card {
-    border: 1px solid var(--cr-border);
-    border-radius: 14px;
-    box-shadow: 0 10px 30px rgba(11, 93, 107, .12);
-    overflow: hidden;
+.cr-auth-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    max-width: 1040px; margin: 0 auto; width: 100%;
+    background: var(--cr-surface); border: 1px solid var(--cr-border); border-radius: 22px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .28); overflow: hidden;
 }
-.cr-auth-brand {
-    display: flex; align-items: center; justify-content: center; gap: .6rem;
-    font-weight: 800; font-size: 1.5rem; color: var(--cr-primary);
-    text-decoration: none; margin-bottom: 1.2rem;
-}
-.cr-auth-brand img { width: 40px; height: 40px; }
-.cr-auth-title { text-align: center; font-weight: 800; color: var(--cr-primary); margin-bottom: .3rem; }
-.cr-auth-sub   { text-align: center; color: var(--cr-muted); font-size: .9rem; margin-bottom: 1.5rem; }
-.cr-auth-card .btn-primary { padding: .7rem; text-transform: uppercase; font-size: .85rem; letter-spacing: .5px; }
-.cr-auth-links { text-align: center; margin-top: 1.2rem; font-size: .9rem; }
+.cr-auth-aside { position: relative; min-height: 560px; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding: 2.2rem; background: var(--cr-photo-fallback); }
+.cr-auth-aside > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cr-auth-aside::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(5,18,14,.25) 0%, rgba(5,18,14,.9) 100%); }
+.cr-auth-aside > div { position: relative; z-index: 2; }
+.cr-auth-aside h2 { color: #fff; font-weight: 800; font-size: 1.65rem; line-height: 1.25; margin-bottom: 1rem; }
+.cr-auth-aside ul { list-style: none; padding: 0; margin: 0; }
+.cr-auth-aside li { display: flex; align-items: center; gap: .6rem; color: #d4e4dd; font-size: .93rem; margin-bottom: .55rem; }
+.cr-auth-aside li i { color: #3fd68a; font-size: 1.1rem; }
+
+.cr-auth-main { padding: 2.4rem 2.4rem 2rem; display: flex; flex-direction: column; justify-content: center; }
+.cr-auth-brand { display: inline-flex; align-items: center; gap: .55rem; font-weight: 800; font-size: 1.35rem; color: var(--cr-heading); text-decoration: none; margin-bottom: 1.4rem; }
+.cr-auth-brand:hover { color: var(--cr-heading); }
+.cr-auth-brand img { width: 36px; height: 36px; }
+.cr-auth-title { font-weight: 800; color: var(--cr-heading); margin-bottom: .3rem; }
+.cr-auth-sub   { color: var(--cr-muted); font-size: .93rem; margin-bottom: 1.5rem; }
+.cr-auth-main .btn-primary { padding: .75rem; font-size: .95rem; box-shadow: 0 8px 22px var(--cr-primary-soft); }
+.cr-auth-main .btn-pw { border-color: var(--cr-border); background: var(--cr-input-bg); color: var(--cr-muted); }
+.cr-auth-main .btn-pw:hover { color: var(--cr-primary); }
+.cr-auth-hint { font-size: .78rem; color: var(--cr-muted); margin-top: .3rem; }
+.cr-auth-links { text-align: center; margin-top: 1.2rem; font-size: .9rem; color: var(--cr-muted); }
 .cr-auth-links a { color: var(--cr-primary); font-weight: 600; text-decoration: none; }
 .cr-auth-links a:hover { text-decoration: underline; }
+
+@media (max-width: 860px) {
+    .cr-auth-grid { grid-template-columns: 1fr; max-width: 520px; }
+    .cr-auth-aside { display: none; }
+    .cr-auth-main { padding: 2rem 1.5rem; }
+}

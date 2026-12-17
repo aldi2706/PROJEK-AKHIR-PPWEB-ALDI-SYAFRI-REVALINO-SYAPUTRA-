@@ -3,60 +3,49 @@
    ========================================================================== */
 
 .cr-dash { padding-top: 1.8rem; padding-bottom: 3rem; }
+.cr-dash, .cr-navbar > .container { max-width: 1320px; padding-left: 24px; padding-right: 24px; }
 
-/* Kotak sambutan / ringkasan di atas */
+/* Kotak sambutan */
 .cr-welcome {
-    background: #fff;
-    border: 1px solid var(--cr-border);
-    border-left: 5px solid var(--cr-primary);
-    border-radius: var(--cr-radius);
-    padding: 1.4rem 1.6rem;
-    box-shadow: var(--cr-shadow);
+    background: var(--cr-welcome-bg);
+    border: 1px solid var(--cr-border); border-left: 4px solid var(--cr-primary);
+    border-radius: var(--cr-radius); padding: 1.4rem 1.6rem; box-shadow: var(--cr-shadow);
 }
-.cr-welcome h4 { margin-bottom: .3rem; }
+.cr-welcome h4 { margin-bottom: .3rem; color: var(--cr-heading); display: flex; align-items: center; gap: .6rem; }
+.cr-welcome h4 i { color: var(--cr-primary); }
 
-/* Kotak angka (pendapatan admin) */
-.cr-stat-box {
-    background: var(--cr-primary-soft);
-    border: 1px solid #c8e0e5;
-    border-radius: var(--cr-radius);
-    padding: .9rem 1.2rem;
-    text-align: right;
-}
+/* Kotak angka pendapatan (admin) */
+.cr-stat-box { background: var(--cr-primary-soft); border: 1px solid var(--cr-primary-line); border-radius: var(--cr-radius); padding: .9rem 1.2rem; text-align: right; color: var(--cr-muted); }
 .cr-stat-box h4 { color: var(--cr-primary); margin: 0; font-weight: 800; }
 
+/* Kartu statistik */
+.cr-stat-card { display: flex; align-items: center; gap: 1rem; background: var(--cr-surface); border: 1px solid var(--cr-border); border-radius: var(--cr-radius); padding: 1.1rem 1.2rem; box-shadow: var(--cr-shadow); height: 100%; transition: transform .2s ease; }
+.cr-stat-card:hover { transform: translateY(-3px); }
+.cr-stat-icon { width: 48px; height: 48px; flex-shrink: 0; border-radius: 13px; background: var(--cr-primary-soft); color: var(--cr-primary); display: inline-flex; align-items: center; justify-content: center; font-size: 1.35rem; }
+.cr-stat-icon.warn { background: color-mix(in srgb, var(--cr-warn) 16%, transparent); color: var(--cr-warn-fg); }
+.cr-stat-icon.info { background: color-mix(in srgb, var(--cr-info) 15%, transparent); color: var(--cr-info-fg); }
+.cr-stat-label { color: var(--cr-muted); font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; }
+.cr-stat-value { color: var(--cr-heading); font-size: 1.5rem; font-weight: 800; line-height: 1.15; }
+.cr-stat-value.sm { font-size: 1.1rem; }
+
 /* Judul kartu */
-.cr-card-head {
-    background: #fff;
-    padding: 1rem 1.25rem;
-}
-.cr-card-head h5 { margin: 0; color: var(--cr-primary); font-weight: 700; }
-.cr-card-head-solid {
-    background: var(--cr-primary);
-    padding: 1rem 1.25rem;
-}
-.cr-card-head-solid h5 { margin: 0; color: #fff; }
+.cr-card-head { background: transparent; padding: 1rem 1.25rem; }
+.cr-card-head h5 { margin: 0; color: var(--cr-heading); font-weight: 700; display: flex; align-items: center; gap: .55rem; }
+.cr-card-head h5 i, .cr-card-head-solid h5 i { color: var(--cr-primary); }
+.cr-card-head-solid { background: var(--cr-surface-2); padding: 1rem 1.25rem; border-bottom: 2px solid var(--cr-primary) !important; }
+.cr-card-head-solid h5 { margin: 0; color: var(--cr-primary); display: flex; align-items: center; gap: .55rem; }
 
-/* Tabel di dashboard */
+/* Tabel */
 .cr-table { font-size: .9rem; }
-.cr-table thead th { font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .4px; white-space: nowrap; }
+.cr-table thead th { font-weight: 700; font-size: .72rem; text-transform: uppercase; letter-spacing: .4px; white-space: nowrap; }
 .cr-table .money-primary { color: var(--cr-primary); font-weight: 700; }
-.cr-table .money-success { color: var(--cr-success); font-weight: 700; }
-
-/* Teks peran di navbar dashboard */
-.cr-role-chip {
-    background: var(--cr-primary-soft);
-    color: var(--cr-primary);
-    font-size: .72rem; font-weight: 700; text-transform: uppercase;
-    padding: .25rem .6rem; border-radius: 999px; letter-spacing: .4px;
-}
-
-/* Ringkas tabel agar kolom Aksi tetap terlihat tanpa scroll di layar laptop */
+.cr-table .money-success { color: var(--cr-primary); font-weight: 700; }
 .cr-table > :not(caption) > * > * { padding: .65rem .45rem; }
 .cr-table .btn { white-space: nowrap; }
+.cr-table .btn i { margin-right: .25rem; }
 .cr-table td.money-primary, .cr-table td.money-success { white-space: nowrap; }
-.cr-table thead th { font-size: .72rem; }
+.cr-table td[colspan] { padding: 2rem .5rem; }
+.cr-table td[colspan] i { color: var(--cr-primary); opacity: .6; }
 
-/* Area dasbor sedikit lebih lebar agar tabel lebar (admin) muat */
-.cr-dash { max-width: 1320px; }
-.cr-dash, .cr-navbar > .container { max-width: 1320px; padding-left: 24px; padding-right: 24px; }
+/* Label peran */
+.cr-role-chip { background: var(--cr-primary-soft); color: var(--cr-primary); border: 1px solid var(--cr-primary-line); font-size: .72rem; font-weight: 700; text-transform: uppercase; padding: .25rem .6rem; border-radius: 999px; letter-spacing: .4px; }

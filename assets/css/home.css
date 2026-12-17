@@ -2,61 +2,103 @@
    home.css  -  Halaman utama (index.php)
    ========================================================================== */
 
-/* Hero */
-.cr-hero {
-    background: linear-gradient(180deg, #e8f2f5 0%, #f1f6f8 100%);
-    padding: 70px 0 60px;
-    text-align: center;
-    border-bottom: 1px solid var(--cr-border);
+/* ---------- Hero ---------- */
+.cr-hero { position: relative; padding: 80px 0 72px; border-bottom: 1px solid var(--cr-border); background: var(--cr-hero-bg); overflow: hidden; }
+.cr-hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(var(--cr-grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--cr-grid-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+            mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
 }
-.cr-hero h1 {
-    color: var(--cr-primary);
-    font-weight: 800;
-    font-size: clamp(1.7rem, 3.6vw, 2.6rem);
-    line-height: 1.25;
-    margin-bottom: 1rem;
+.cr-hero .container { position: relative; z-index: 1; }
+.cr-hero-tag {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-size: .72rem; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: var(--cr-primary);
+    padding: .4rem 1rem; border: 1px solid var(--cr-primary-line); border-radius: 999px; background: var(--cr-primary-soft); margin-bottom: 1.3rem;
 }
-.cr-hero p { color: var(--cr-text); max-width: 720px; margin: 0 auto 1.6rem; font-size: 1.05rem; }
-.cr-hero .btn { padding: .75rem 1.6rem; text-transform: uppercase; font-size: .85rem; letter-spacing: .5px; }
-.cr-hero .btn-hero-outline {
-    background: #fff; color: var(--cr-primary); border: 1.5px solid var(--cr-primary);
-}
-.cr-hero .btn-hero-outline:hover { background: var(--cr-primary-soft); color: var(--cr-primary-dark); }
+.cr-hero h1 { font-weight: 800; font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.15; margin-bottom: 1.1rem; }
+.cr-hero h1 .accent { color: var(--cr-primary); }
+.cr-hero .lead-text { color: var(--cr-muted); font-size: 1.07rem; max-width: 560px; margin-bottom: 1.8rem; }
+.cr-hero .btn { padding: .8rem 1.6rem; font-size: .92rem; }
+.cr-hero .btn-primary { box-shadow: 0 8px 24px var(--cr-primary-soft); }
+.cr-hero .btn-hero-outline { background: transparent; color: var(--cr-heading); border: 1.5px solid var(--cr-border); }
+.cr-hero .btn-hero-outline:hover { border-color: var(--cr-primary); color: var(--cr-primary); background: var(--cr-primary-soft); }
+.cr-hero-points { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin-top: 1.8rem; color: var(--cr-muted); font-size: .88rem; }
+.cr-hero-points span { display: inline-flex; align-items: center; gap: .4rem; }
+.cr-hero-points i { color: var(--cr-primary); }
 
-/* Statistik */
-.cr-stats { background: #fff; border-bottom: 1px solid var(--cr-border); padding: 1.6rem 0; }
-.cr-stats h3 { color: var(--cr-primary); font-weight: 800; }
-.cr-stats .stat-success { color: var(--cr-success); }
-.cr-stats small { color: var(--cr-muted); }
+/* Foto */
+.cr-photo { position: relative; border-radius: 22px; overflow: hidden; background: var(--cr-photo-fallback); border: 1px solid var(--cr-border); box-shadow: var(--cr-shadow); aspect-ratio: 4 / 3.2; }
+.cr-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cr-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(6, 21, 13, .35)); pointer-events: none; }
+.cr-hero-visual { position: relative; padding: 0 0 22px 22px; }
+.cr-float-chip {
+    position: absolute; z-index: 2; display: flex; align-items: center; gap: .7rem;
+    background: var(--cr-surface); color: var(--cr-text); border: 1px solid var(--cr-border);
+    border-radius: 14px; padding: .65rem .95rem; box-shadow: var(--cr-shadow); font-size: .82rem; line-height: 1.25;
+}
+.cr-float-chip strong { display: block; color: var(--cr-heading); font-size: .86rem; }
+.cr-float-chip .ic { width: 38px; height: 38px; border-radius: 10px; background: var(--cr-primary-soft); color: var(--cr-primary); display: inline-flex; align-items: center; justify-content: center; font-size: 1.15rem; }
+.cr-float-chip.chip-a { left: 0; bottom: 0; }
+.cr-float-chip.chip-b { right: -8px; top: 26px; }
 
-/* Judul seksi */
-.cr-section { padding: 3rem 0; }
-.cr-section-title { font-weight: 800; color: var(--cr-primary); }
+/* ---------- Statistik ---------- */
+.cr-stats { background: var(--cr-surface); border-bottom: 1px solid var(--cr-border); padding: 1.6rem 0; }
+.cr-stat { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+.cr-stat .ic { width: 52px; height: 52px; border-radius: 14px; background: var(--cr-primary-soft); color: var(--cr-primary); display: inline-flex; align-items: center; justify-content: center; font-size: 1.45rem; }
+.cr-stat h3 { color: var(--cr-primary); font-weight: 800; font-size: 1.9rem; margin: 0; line-height: 1; }
+.cr-stat small { color: var(--cr-muted); }
+
+/* ---------- Judul seksi ---------- */
+.cr-section { padding: 4rem 0; }
+.cr-eyebrow { display: inline-block; color: var(--cr-primary); font-size: .78rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; margin-bottom: .5rem; }
+.cr-section-title { font-weight: 800; color: var(--cr-heading); }
 .cr-section-sub { color: var(--cr-muted); }
 
-/* Kartu proyek */
+/* ---------- Kartu proyek ---------- */
 .card-project { transition: transform .2s ease, box-shadow .2s ease; }
 .card-project:hover { transform: translateY(-4px); box-shadow: var(--cr-shadow-hover) !important; }
-.card-project .card-title { color: var(--cr-text); }
+.card-project .card-title { color: var(--cr-heading); }
 .card-project .budget { color: var(--cr-primary); font-weight: 800; }
+.card-project .by { color: var(--cr-muted); font-size: .85rem; }
+.card-project .by i { color: var(--cr-primary); }
 
-/* Langkah "Cara Kerja" */
-.cr-steps { background: #fff; border-top: 1px solid var(--cr-border); }
-.cr-step {
-    border: 1px solid var(--cr-border);
-    border-radius: var(--cr-radius);
-    padding: 1.4rem 1rem;
-    height: 100%;
-    background: #fff;
-    transition: box-shadow .2s ease;
-}
-.cr-step:hover { box-shadow: var(--cr-shadow-hover); }
-.cr-step-icon {
-    width: 54px; height: 54px; margin: 0 auto 1rem;
-    border-radius: 12px;
-    background: var(--cr-primary-soft);
-    color: var(--cr-primary);
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 1.25rem;
-}
-.cr-step h6 { color: var(--cr-text); font-weight: 700; }
+/* ---------- Keunggulan ---------- */
+.cr-feature { height: 100%; background: var(--cr-surface); border: 1px solid var(--cr-border); border-radius: var(--cr-radius); padding: 1.6rem; transition: all .2s ease; }
+.cr-feature:hover { transform: translateY(-4px); box-shadow: var(--cr-shadow-hover); }
+.cr-feature-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--cr-primary-soft); border: 1px solid var(--cr-primary-line); color: var(--cr-primary); display: inline-flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1rem; }
+.cr-feature h5 { font-size: 1.05rem; margin-bottom: .4rem; }
+.cr-feature p { color: var(--cr-muted); margin: 0; font-size: .92rem; }
+
+/* ---------- Cara kerja ---------- */
+.cr-steps { background: var(--cr-steps-bg); border-top: 1px solid var(--cr-border); border-bottom: 1px solid var(--cr-border); }
+.cr-step { position: relative; border: 1px solid var(--cr-border); border-radius: var(--cr-radius); padding: 1.6rem 1rem 1.4rem; height: 100%; background: var(--cr-surface); transition: all .2s ease; }
+.cr-step:hover { box-shadow: var(--cr-shadow-hover); transform: translateY(-3px); }
+.cr-step-num { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--cr-primary); color: var(--cr-on-primary); font-weight: 800; font-size: .8rem; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.cr-step-icon { width: 56px; height: 56px; margin: .4rem auto 1rem; border-radius: 16px; background: var(--cr-primary-soft); border: 1px solid var(--cr-primary-line); color: var(--cr-primary); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; }
+.cr-step h6 { color: var(--cr-heading); font-weight: 700; }
+.cr-step .kicker { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--cr-muted); margin-bottom: .4rem; }
+
+/* ---------- Untuk siapa ---------- */
+.cr-audience { height: 100%; overflow: hidden; display: flex; flex-direction: column; }
+.cr-audience .cr-photo { border-radius: 0; border: 0; box-shadow: none; aspect-ratio: 16 / 7; }
+.cr-audience .body { padding: 1.6rem; display: flex; flex-direction: column; flex: 1; }
+.cr-checklist { list-style: none; padding: 0; margin: 1rem 0 1.4rem; flex: 1; }
+.cr-checklist li { display: flex; gap: .6rem; margin-bottom: .6rem; color: var(--cr-text); font-size: .93rem; }
+.cr-checklist i { color: var(--cr-primary); margin-top: .15rem; }
+
+/* ---------- CTA ---------- */
+.cr-cta { position: relative; border-radius: 24px; overflow: hidden; background: var(--cr-photo-fallback); border: 1px solid var(--cr-border); }
+.cr-cta > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cr-cta::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(5, 18, 14, .92) 0%, rgba(5, 18, 14, .78) 45%, rgba(5, 18, 14, .35) 100%); }
+.cr-cta .inner { position: relative; z-index: 2; padding: 3.4rem 2.4rem; max-width: 640px; }
+.cr-cta h2 { color: #fff; font-weight: 800; }
+.cr-cta p { color: #c3d4cd; }
+.cr-cta .btn-primary { --bs-btn-color: #06150d; --bs-btn-bg: #3fd68a; --bs-btn-border-color: #3fd68a; --bs-btn-hover-bg: #2dba74; --bs-btn-hover-border-color: #2dba74; --bs-btn-hover-color: #06150d; }
+.cr-cta .btn-light-outline { color: #fff; border: 1.5px solid rgba(255,255,255,.5); background: transparent; }
+.cr-cta .btn-light-outline:hover { background: rgba(255,255,255,.12); color: #fff; }
+
+/* Kredit foto */
+.cr-credit { font-size: .75rem; color: var(--cr-footer-text); }
+.cr-credit a { display: inline; color: inherit; text-decoration: underline; }
